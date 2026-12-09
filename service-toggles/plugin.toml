@@ -1,7 +1,7 @@
 id          = "xhelliom/service-toggles"
 name        = "Service Toggles"
 version     = "0.2.0"
-plugin_api  = 24
+plugin_api  = 32
 author      = "xhelliom"
 license     = "MIT"
 icon        = "settings-automation"
