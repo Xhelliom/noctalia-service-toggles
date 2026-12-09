@@ -21,8 +21,9 @@ unless a wrapper command is set in the settings.
 
 ## Usage
 
-Add the **Service Toggles** widget (`button`) to a bar and click it. The panel
-lists every configured unit with a state dot (filled = running, cross = failed
+Add the **Service Toggles** widget (`button`) to a bar and click it. The list
+starts empty: click **+** in the panel, search your installed system and user
+services, and add the ones you want. The panel then lists every unit with a state dot (filled = running, cross = failed
 or not found) and a **Start** or **Stop** button depending on its state.
 
 The panel can also be toggled directly:
@@ -35,7 +36,7 @@ noctalia msg panel-toggle xhelliom/service-toggles:list
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
-| `units` | `string_list` | `system:actions.runner.*`, `system:docker.service`, `system:libvirtd.service`, `system:sshd.service`, `system:tailscaled.service` | Units to list, one per entry, as `[system:\|user:]name`. No prefix means a system unit. Glob patterns (`*`, `?`, `[...]`) are expanded against installed service unit files, so `system:actions.runner.*` picks up every self-hosted GitHub Actions runner. Units that are not installed are hidden, so the defaults are safe on any system (a glob matching nothing, or a unit that does not exist, simply does not show up). |
+| `units` | `string_list` | empty | Extra units to list, one per entry, as `[system:\|user:]name`. No prefix means a system unit. Glob patterns (`*`, `?`, `[...]`) are expanded against installed service unit files, so `system:actions.runner.*` picks up every self-hosted GitHub Actions runner. Entries that match no installed unit are hidden. Units added with **+** in the panel are kept separately and do not need to be listed here. |
 | `system_wrapper` | `string` | `""` | Command prepended to `systemctl` for start/stop on system units, for example `sudo -n`. Leave empty to rely on polkit. State queries never use it. |
 
 ## Notes

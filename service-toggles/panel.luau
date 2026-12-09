@@ -147,7 +147,7 @@ end
 local function listView()
   local rows = {}
   for _, u in units do
-    -- defaults list common services; hide the ones not installed here
+    -- hide settings entries that match no installed unit (e.g. a shared config)
     if u.added or states[common.key(u)] ~= "not-found" then
       table.insert(rows, unitRow(u))
     end

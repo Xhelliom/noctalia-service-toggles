@@ -14,7 +14,7 @@ key       = "units"
 type      = "string_list"
 label_key = "settings.units.label"
 description_key = "settings.units.description"
-default   = ["system:actions.runner.*", "system:docker.service", "system:libvirtd.service", "system:sshd.service", "system:tailscaled.service"]
+default   = []
 
 [[setting]]
 key       = "system_wrapper"
