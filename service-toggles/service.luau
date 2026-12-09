@@ -24,7 +24,8 @@ noctalia.state.watch("command", function(cmd)
       noctalia.notifyError(noctalia.tr("notify.failed", { verb = cmd.verb, unit = cmd.unit }), noctalia.string.trim(r.stderr))
     end
     done(r.exitCode == 0)
-  end)
+    -- long timeout: polkit waits here for fingerprint / password
+  end, 60000)
   if not ok then
     noctalia.notifyError(noctalia.tr("notify.launch-failed"))
     done(false)
