@@ -10,12 +10,21 @@
     }
   },
   "widget": {
-    "tooltip": "Services"
+    "tooltip": "Services: {running} of {total} running"
   },
   "panel": {
+    "title": "Services",
     "start": "Start",
     "stop": "Stop",
-    "empty": "No units configured. Add some in the plugin settings."
+    "restart": "Restart",
+    "remove": "Remove from list",
+    "add": "Add a service",
+    "add-title": "Add a service",
+    "back": "Back",
+    "search": "Search installed services\u2026",
+    "loading": "Loading services\u2026",
+    "no-matches": "No matching services",
+    "empty": "No services yet. Use + to add one."
   },
   "notify": {
     "failed": "Failed to {verb} {unit}",
