@@ -11,16 +11,20 @@ local function poll()
   common.resolve(function(units)
     common.queryAll(units, function(states)
       inflight = false
-      local running = 0
+      local running, total = 0, 0
       for _, u in units do
-        if common.isRunning(states[common.key(u)]) then
+        local st = states[common.key(u)]
+        if u.added or st ~= "not-found" then
+          total += 1
+        end
+        if common.isRunning(st) then
           running += 1
         end
       end
       barWidget.setGlyph("settings-automation")
       barWidget.setGlyphColor(if running > 0 then "primary" else "on_surface_variant")
-      barWidget.setText(if #units > 0 then `{running}/{#units}` else "")
-      barWidget.setTooltip(noctalia.tr("widget.tooltip", { running = running, total = #units }))
+      barWidget.setText(if total > 0 then `{running}/{total}` else "")
+      barWidget.setTooltip(noctalia.tr("widget.tooltip", { running = running, total = total }))
     end)
   end)
 end

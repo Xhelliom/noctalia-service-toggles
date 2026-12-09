@@ -147,7 +147,10 @@ end
 local function listView()
   local rows = {}
   for _, u in units do
-    table.insert(rows, unitRow(u))
+    -- defaults list common services; hide the ones not installed here
+    if u.added or states[common.key(u)] ~= "not-found" then
+      table.insert(rows, unitRow(u))
+    end
   end
   if #rows == 0 then
     table.insert(rows, ui.label({ text = tr("panel.empty"), color = "on_surface_variant", fontSize = 11 }))

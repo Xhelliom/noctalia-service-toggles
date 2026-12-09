@@ -35,7 +35,7 @@ noctalia msg panel-toggle xhelliom/service-toggles:list
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
-| `units` | `string_list` | `system:actions.runner.*`, `system:docker.service`, `system:libvirtd.service`, `system:sshd.service`, `system:tailscaled.service` | Units to list, one per entry, as `[system:\|user:]name`. No prefix means a system unit. Glob patterns (`*`, `?`, `[...]`) are expanded against installed service unit files, so `system:actions.runner.*` picks up every self-hosted GitHub Actions runner. Entries matching nothing are simply not shown. |
+| `units` | `string_list` | `system:actions.runner.*`, `system:docker.service`, `system:libvirtd.service`, `system:sshd.service`, `system:tailscaled.service` | Units to list, one per entry, as `[system:\|user:]name`. No prefix means a system unit. Glob patterns (`*`, `?`, `[...]`) are expanded against installed service unit files, so `system:actions.runner.*` picks up every self-hosted GitHub Actions runner. Units that are not installed are hidden, so the defaults are safe on any system (a glob matching nothing, or a unit that does not exist, simply does not show up). |
 | `system_wrapper` | `string` | `""` | Command prepended to `systemctl` for start/stop on system units, for example `sudo -n`. Leave empty to rely on polkit. State queries never use it. |
 
 ## Notes
